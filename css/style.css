@@ -2556,9 +2556,34 @@ html[data-theme="light"] .form-control {
   border-color: var(--border-subtle);
 }
 
-html[data-theme="light"] .nav-menu.active {
+html[data-theme="light"] .nav-menu.active,
+html[data-theme="light"] .nav-menu.open {
   background: var(--bg-secondary);
   border-color: var(--border-subtle);
+}
+
+html[data-theme="light"] .mobile-toggle {
+  color: var(--text-main);
+}
+
+html[data-theme="light"] .site-footer {
+  background: var(--bg-secondary);
+  border-top-color: var(--border-subtle);
+}
+
+html[data-theme="light"] .footer-bottom {
+  border-top-color: var(--border-subtle);
+  color: var(--text-muted);
+}
+
+html[data-theme="light"] .cert-card-mini,
+html[data-theme="light"] .social-link {
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-theme="light"] .cert-mini-year {
+  color: var(--primary);
 }
 
 html[data-theme="light"] .btn-outline {

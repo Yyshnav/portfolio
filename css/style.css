@@ -2489,8 +2489,40 @@ html[data-theme="light"] .nav-link,
 html[data-theme="light"] .brand-logo,
 html[data-theme="light"] .timeline-title,
 html[data-theme="light"] .service-title,
-html[data-theme="light"] .cert-mini-title {
+html[data-theme="light"] .cert-mini-title,
+html[data-theme="light"] .hero-title,
+html[data-theme="light"] .hero-subtitle,
+html[data-theme="light"] .social-link,
+html[data-theme="light"] .form-control {
   color: var(--text-main);
+}
+
+html[data-theme="light"] .hero-bio,
+html[data-theme="light"] .hero-meta,
+html[data-theme="light"] .timeline-place,
+html[data-theme="light"] .tag-badge,
+html[data-theme="light"] .footer-bottom p {
+  color: var(--text-muted);
+}
+
+html[data-theme="light"] .hero-relocation-badge {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(4, 120, 87, 0.35);
+}
+
+html[data-theme="light"] .hero-relocation-badge i {
+  color: #047857;
+}
+
+html[data-theme="light"] .tag-badge {
+  background: rgba(109, 40, 217, 0.08);
+  border-color: rgba(109, 40, 217, 0.22);
+}
+
+html[data-theme="light"] .form-control {
+  background: #ffffff;
+  border-color: var(--border-subtle);
 }
 
 html[data-theme="light"] .btn-outline {

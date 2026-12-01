@@ -1,39 +1,69 @@
-# Vaishnav A - AI/ML Engineer & Full-Stack Developer Portfolio
+# Vaishnav A — Full Stack + AI/ML Engineer Portfolio
 
-A modern, responsive, and high-performance developer portfolio website built with pure **HTML5**, **CSS3 (Vanilla)**, and **JavaScript**.
+A fast, recruiter-first developer portfolio built with plain **HTML5**, **CSS3**, and **JavaScript**, ready for static deployment on **Vercel**.
 
----
-
-## 🌟 Features
-
-- **Strategic Positioning**: Showcasing expertise across **Computer Vision & Deep Learning (Vision Transformers, CNNs, YOLO, MediaPipe)** and **Full-Stack Engineering (React.js, Flutter, Python/Django, Firebase)**.
-- **Relocation Ready**: Highlighting readiness for opportunities in **Dubai, UAE**.
-- **Interactive Project Modals**: Deep-dive modals for flagship projects including **PulmoGuard AI (ViT & IoT)**, **GroceryGo**, **WayToFresh**, and **INCO**.
-- **Categorized Skills Arsenal**: Dynamic filtering for **AI / ML & Vision**, **Mobile Apps**, **Frontend & Web**, **Backend & Cloud**, and **Tools**.
-- **Engineering Insights**: In-depth architectural case studies on Vision Transformers for medical imaging, real-time WebSocket telemetry, and frontend performance optimizations.
-- **Dual Experience Timeline**: Interactive tab switcher for professional engineering milestones and verified credentials (IIT Kharagpur NPTEL, IoT, Nexus).
-- **Direct WhatsApp & CV Access**: One-click resume download and direct WhatsApp messaging integration.
-- **100% Responsive**: Tailored for desktop, tablet, and mobile displays.
+- **Role Focus:** Software Engineer, Full Stack Engineer, AI/ML Engineer
+- **Location:** Kozhikode, Kerala, India · Open to relocate to **Dubai, UAE**
+- **Last Updated:** December 1, 2026
 
 ---
 
-## 📁 Project Structure
+## Highlights
+
+- **Recruiter-First Structure:** Hero → Featured Projects (3) → Experience (newest first) → Grouped Skills (`AI/ML`, `GenAI`, `Full stack`) → More Projects → Certifications → Education → Contact → Footer.
+- **Featured Projects:**
+  1. **PulmoGuard AI** — ViT chest X-ray classifier + Flask/MySQL + ESP32 sensors
+  2. **RAG Document & HR Policy Chatbot** — LangChain, ChromaDB, Hugging Face (`all-MiniLM-L6-v2`), Groq, Streamlit
+  3. **SmartTrack** — IoT-enabled automated driving test and smart RTO licensing system (Flutter, WebSocket)
+- **Light & Dark Mode:** Header theme toggle with `localStorage` persistence and `prefers-color-scheme` support.
+- **Accessibility & Performance:** Semantic HTML, skip-to-content link, `:focus-visible` keyboard outlines, `prefers-reduced-motion` support, and `360px` mobile responsiveness.
+- **SEO Ready:** Open Graph & Twitter meta tags, `JSON-LD` `Person` schema, `sitemap.xml`, and `robots.txt`.
+
+---
+
+## Project Structure
 
 ```text
 portfolio/
-├── index.html        # Main semantic HTML5 markup
+├── index.html        # Semantic HTML5 markup & JSON-LD Person schema
 ├── css/
-│   └── style.css     # CSS custom properties, glassmorphism, and responsive layout
+│   └── style.css     # Dark/light theme tokens, layout, and responsive styles
 ├── js/
-│   └── main.js       # Interactive scroll reveals, counters, tilt effects, and form handling
+│   └── main.js       # Theme toggle, scroll reveal, mobile nav, and mailto contact form
+├── sitemap.xml       # Sitemap for search engines
+├── robots.txt        # Crawler directives
 └── assets/
-    ├── images/       # Profile images and project media
-    ├── cv/           # Downloadable PDF Resume
-    └── fonts/        # Project fonts
+    ├── cv/           # Downloadable PDF resume (assets/cv/Vaishnav.pdf)
+    ├── fonts/        # Font files
+    └── images/       # Profile & project images
 ```
 
 ---
 
-## 🚀 How to Run
+## Run Locally
 
-Simply open `index.html` in any modern web browser. No compilation, build step, or dependencies required!
+Serve the directory with any static server:
+
+```bash
+npx serve .
+# or
+python -m http.server 8080
+```
+
+Then open `http://localhost:8080` in your browser.
+
+---
+
+## Deploy on Vercel
+
+1. Push changes to the `main` branch on GitHub (`github.com/Yyshnav/portfolio`).
+2. Import the repository in **Vercel** with Framework Preset **Other** (no build step, output directory `./`).
+3. Update the production URL in `sitemap.xml` and `robots.txt` once your Vercel domain is live.
+
+---
+
+## Contact
+
+- **Email:** vaishnavpvtt@gmail.com
+- **GitHub:** [github.com/Yyshnav](https://github.com/Yyshnav)
+- **LinkedIn:** [linkedin.com/in/vaishnav-a-dev](https://linkedin.com/in/vaishnav-a-dev)

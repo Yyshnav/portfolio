@@ -5,6 +5,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize all interactive modules
+  initThemeToggle();
   initHeaderScroll();
   initMobileMenu();
   initActiveNavLink();
@@ -425,6 +426,11 @@ function initScrollReveal() {
   const elements = document.querySelectorAll('.reveal-on-scroll');
   if (!elements.length) return;
 
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    elements.forEach(el => el.classList.add('revealed'));
+    return;
+  }
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -584,36 +590,24 @@ function initContactForm() {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const btn = form.querySelector('button[type="submit"]');
-    const originalText = btn.innerHTML;
 
     const name = document.getElementById('contact-name').value.trim();
     const email = document.getElementById('contact-email').value.trim();
     const subject = document.getElementById('contact-subject').value.trim();
     const message = document.getElementById('contact-message').value.trim();
 
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Opening WhatsApp...';
+    const body = `Hi Vaishnav,\n\nName: ${name}\nEmail: ${email}\n\n${message}`;
+    const mailtoUrl = `mailto:vaishnavpvtt@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-    // Format professional WhatsApp message template
-    const formattedText = `Hi Vaishnav,%0A%0AMy name is *${encodeURIComponent(name)}* (${encodeURIComponent(email)}).%0A%0A*Subject:* ${encodeURIComponent(subject)}%0A%0A*Message:*%0A${encodeURIComponent(message)}`;
-    const whatsappUrl = `https://wa.me/919744513904?text=${formattedText}`;
+    toast.classList.add('success');
+    toast.innerHTML = '<i class="fa-solid fa-envelope"></i> Opening your email app...';
+
+    window.location.href = mailtoUrl;
+    form.reset();
 
     setTimeout(() => {
-      btn.disabled = false;
-      btn.innerHTML = originalText;
-      
-      toast.classList.add('success');
-      toast.innerHTML = '<i class="fa-brands fa-whatsapp"></i> Opening WhatsApp with your message pre-filled...';
-      
-      // Open WhatsApp chat in new window / tab / app
-      window.open(whatsappUrl, '_blank');
-      form.reset();
-
-      setTimeout(() => {
-        toast.classList.remove('success');
-      }, 6000);
-    }, 600);
+      toast.classList.remove('success');
+    }, 5000);
   });
 }
 
@@ -644,6 +638,7 @@ function initBackToTop() {
    Subtle 3D Tilt Effect on Avatar Frame
    ========================================================================== */
 function initTiltEffect() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const frame = document.querySelector('.avatar-frame');
   if (!frame) return;
 
@@ -713,3 +708,37 @@ function initInsightAccordions() {
 }
 
 
+
+
+/* ==========================================================================
+   Light / Dark Theme Toggle
+   ========================================================================== */
+function initThemeToggle() {
+  const toggleBtn = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  if (!toggleBtn) return;
+
+  const savedTheme = localStorage.getItem('portfolio-theme');
+  const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+  const initialTheme = savedTheme || (prefersLight ? 'light' : 'dark');
+
+  const applyTheme = (theme) => {
+    root.setAttribute('data-theme', theme);
+    const icon = toggleBtn.querySelector('i');
+    if (icon) {
+      icon.className = theme === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+    }
+    toggleBtn.setAttribute(
+      'aria-label',
+      theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'
+    );
+  };
+
+  applyTheme(initialTheme);
+
+  toggleBtn.addEventListener('click', () => {
+    const nextTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    applyTheme(nextTheme);
+    localStorage.setItem('portfolio-theme', nextTheme);
+  });
+}

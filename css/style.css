@@ -2493,19 +2493,47 @@ html[data-theme="light"] .cert-mini-title,
 html[data-theme="light"] .hero-title,
 html[data-theme="light"] .hero-subtitle,
 html[data-theme="light"] .social-link,
-html[data-theme="light"] .form-control {
+html[data-theme="light"] .form-control,
+html[data-theme="light"] .contact-details p,
+html[data-theme="light"] .contact-details a,
+html[data-theme="light"] .contact-details h3,
+html[data-theme="light"] .contact-details h4,
+html[data-theme="light"] .section-title,
+html[data-theme="light"] .skill-group-title,
+html[data-theme="light"] .mini-project-header h3 {
   color: var(--text-main);
+}
+
+html[data-theme="light"] .nav-link:hover,
+html[data-theme="light"] .nav-link.active,
+html[data-theme="light"] .contact-details a:hover {
+  color: var(--primary);
+}
+
+html[data-theme="light"] .social-link:hover {
+  color: #ffffff;
+  background: var(--primary);
+  border-color: var(--primary);
 }
 
 html[data-theme="light"] .hero-bio,
 html[data-theme="light"] .hero-meta,
 html[data-theme="light"] .timeline-place,
+html[data-theme="light"] .timeline-summary,
+html[data-theme="light"] .timeline-bullets li,
 html[data-theme="light"] .tag-badge,
+html[data-theme="light"] .form-label,
+html[data-theme="light"] .cert-mini-issuer,
 html[data-theme="light"] .footer-bottom p {
   color: var(--text-muted);
 }
 
-html[data-theme="light"] .hero-relocation-badge {
+html[data-theme="light"] .form-control::placeholder {
+  color: var(--text-dim);
+}
+
+html[data-theme="light"] .hero-relocation-badge,
+html[data-theme="light"] .toast-msg.success {
   color: #047857;
   background: rgba(16, 185, 129, 0.12);
   border-color: rgba(4, 120, 87, 0.35);
@@ -2515,13 +2543,21 @@ html[data-theme="light"] .hero-relocation-badge i {
   color: #047857;
 }
 
-html[data-theme="light"] .tag-badge {
+html[data-theme="light"] .tag-badge,
+html[data-theme="light"] .section-badge,
+html[data-theme="light"] .status-badge {
+  color: var(--primary);
   background: rgba(109, 40, 217, 0.08);
   border-color: rgba(109, 40, 217, 0.22);
 }
 
 html[data-theme="light"] .form-control {
   background: #ffffff;
+  border-color: var(--border-subtle);
+}
+
+html[data-theme="light"] .nav-menu.active {
+  background: var(--bg-secondary);
   border-color: var(--border-subtle);
 }
 
